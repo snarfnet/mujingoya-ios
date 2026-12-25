@@ -16,10 +16,10 @@
     async vend() { G.time = 16; view(-4.6, 3.4, -5.6, 1.2, -.7); g.openVendor(G.pieces.find(q => q.id === 'v_noodle')); await wait(2500); },
     async build() { G.time = 11; $('[data-m=build]').click(); g.step(30); $('#tray [data-c=vend]')?.click(); await wait(600); g.step(4); tapAt(W * .62, H * .3); g.step(4); },
     async cats() { G.time = 15.2; view(.4, 5.2, 1.1, .5, 1.2); },
-    async guest() { G.time = 20.5; g.pl.x = 9; g.pl.z = 6; g.spawn(); let n; for (let i = 0; i < 6000; i++) { G.time = 20.5; g.sim(1); n = g.npcs.find(n => n.st === 'choose'); if (n) break; } const a = n.q.ry; view(n.x + Math.sin(a) * 1.9 + Math.cos(a) * 1.7, n.z + Math.cos(a) * 1.9 - Math.sin(a) * 1.7, n.x - Math.sin(a) * .4, 1.25, n.z - Math.cos(a) * .4, 1); },
+    async guest() { G.time = 20.5; g.pl.x = 9; g.pl.z = 6; g.spawn(); let n; for (let i = 0; i < 6000; i++) { G.time = 20.5; g.sim(1); n = g.npcs.find(n => n.st === 'choose' && /v_noodle|drinks/.test(n.q.id)); if (n) break; if (!g.npcs.length) g.spawn(); } const a = n.q.ry; view(n.x + Math.sin(a) * 1.9 + Math.cos(a) * 1.7, n.z + Math.cos(a) * 1.9 - Math.sin(a) * 1.7, n.x - Math.sin(a) * .4, 1.25, n.z - Math.cos(a) * .4, 1); },
     async shop() { g.closePanel(); g.enterShop('new'); for (let i = 0; i < 8; i++) { g.step(5); await wait(300); } tapAt(W * .4, H * .3); g.step(6); await wait(800); g.step(3); },
     async tree() { put('lk_ni', 12.4, -4.6, Math.atan2(-12.4, 2.6)); put('lk_pipe', -13, -4.4, .9); g.refresh(); G.time = 16.2; view(6.2, 6.6, 11, 4.4, -4.6); }
-  })[S](); $('#toast').hidden = true; $('#arrow').style.opacity = 0; g.step(1); await wait(1500); document.title = 'ok';
+  })[S](); console.log('shadow ' + JSON.stringify(window.__shadow)); window.webkit?.messageHandlers.mg.postMessage({ op: 'log', text: 'shadow ' + JSON.stringify(window.__shadow) + ' rs ' + g.renderer.getPixelRatio() }).catch(() => { }); $('#toast').hidden = true; $('#arrow').style.opacity = 0; g.step(1); await wait(1500); document.title = 'ok';
   } catch (e) { document.title = 'ng ' + e.message; }
   requestAnimationFrame(() => requestAnimationFrame(() => { window.SHOTOK = 1; }));
 })();

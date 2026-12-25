@@ -86,6 +86,13 @@ typedef void (^MGReply)(id, NSString *);
     NSDictionary *request = message.body;
     NSString *op = request[@"op"];
     if (![op isKindOfClass:[NSString class]]) { reply(nil, @"operation"); return; }
+#if TARGET_OS_SIMULATOR
+    if ([op isEqualToString:@"log"]) {
+        NSURL *docs = [[[NSFileManager defaultManager] URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] firstObject];
+        [[NSString stringWithFormat:@"%@", request[@"text"]] writeToURL:[docs URLByAppendingPathComponent:@"log.txt"] atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+        reply(@"ok", nil); return;
+    }
+#endif
     BOOL shooting = shotStage() != nil;
     // Leaving the app right after a save must not cut the copy short.
     UIApplication *app = [UIApplication sharedApplication];

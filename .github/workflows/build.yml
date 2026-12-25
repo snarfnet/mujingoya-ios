@@ -66,6 +66,7 @@ jobs:
               run $S; for n in $(seq 1 120); do sleep 2; [ -f "$D/shot.png" ] && break; done
               if [ ${{ matrix.kind }} = ipad ]; then cp "$D/shot.png" "$O/${LG}_0${i}_$S.png"
               else xcrun simctl io "$UDID" screenshot /tmp/s.png; sips -r 270 /tmp/s.png --out "$O/${LG}_0${i}_$S.png" >/dev/null; fi
+              cat "$D/log.txt" 2>/dev/null; echo " $LG $S"
               i=$((i+1))
             done
           done
