@@ -46,11 +46,12 @@ typedef void (^MGReply)(id, NSString *);
     NSDictionary *all = shotStage() ? nil : [MGBridge copyAt:self.save];
     NSData *json = [NSJSONSerialization dataWithJSONObject:all ?: @{} options:0 error:NULL];
     NSString *text = [[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding];
-    return [NSString stringWithFormat:@"(()=>{const B=%@,P=Storage.prototype,s=P.setItem,r=P.removeItem,"
+    BOOL small = [NSProcessInfo processInfo].physicalMemory < 3500000000ULL; // 3GB: iPhone SE 2, XR, 11 ...
+    return [NSString stringWithFormat:@"window.LOWMEM=%d;(()=>{const B=%@,P=Storage.prototype,s=P.setItem,r=P.removeItem,"
         "post=(k,v)=>window.webkit.messageHandlers.mg.postMessage({op:'store',key:k,text:v}).catch(()=>{});"
         "try{if(!localStorage.getItem('mg-ok')){for(const k in B)s.call(localStorage,k,B[k]);s.call(localStorage,'mg-ok','1')}}catch(e){}"
         "P.setItem=function(k,v){s.call(this,k,v);if(this===localStorage&&String(k).startsWith('mujingoya'))post(String(k),String(v))};"
-        "P.removeItem=function(k){r.call(this,k);if(this===localStorage&&String(k).startsWith('mujingoya'))post(String(k),null)}})()", text];
+        "P.removeItem=function(k){r.call(this,k);if(this===localStorage&&String(k).startsWith('mujingoya'))post(String(k),null)}})()", small, text];
 }
 // The app never starts a network server. Only the bundled game files are readable.
 - (void)webView:(WKWebView *)view startURLSchemeTask:(id<WKURLSchemeTask>)task {
