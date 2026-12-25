@@ -1,0 +1,136 @@
+name: Build and upload
+
+# 山奥の無人小屋（Objective-C + WKWebView）。
+# shots: 6.9インチ iPhone と 13インチ iPad のシミュレーターで実際のアプリの画面と紹介動画のコマを撮る。
+# testflight: 署名して App Store Connect へ上げる。
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: "スクショと動画のコマを撮る"
+        type: boolean
+        default: true
+      kinds:
+        description: "撮る端末（JSON）"
+        type: string
+        default: '["iphone","ipad"]'
+      upload:
+        description: "App Store Connect へアップロード"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    if: inputs.shots
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ${{ fromJSON(inputs.kinds) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build for Simulator
+        run: |
+          set -o pipefail
+          cp shots/driver.js MujinGoya/Game/shotdriver.js
+          xcodebuild build -project MujinGoya.xcodeproj -scheme MujinGoya -configuration Release -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:|\*\* " build.log | tail -40; exit 1; }
+          grep -E "warning:" build.log | grep -v "Run script" | sort -u | head -20 || true
+
+      - name: Capture
+        run: |
+          APP=build/sim/Build/Products/Release-iphonesimulator/MujinGoya.app
+          BID=com.tokyonasu.mujingoya
+          O=store/${{ matrix.kind }}; mkdir -p $O
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('${{ matrix.kind == 'iphone' && 'iPhone' || 'iPad Pro' }}') and '${{ matrix.kind == 'iphone' && 'Pro Max' || '13' }}' in x['name']]
+          print(c[-1]['udid'])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          sleep 150
+          xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          xcrun simctl install "$UDID" "$APP"
+          for LG in ja en; do
+            run() { xcrun simctl launch --terminate-running-process "$UDID" $BID -AppleLanguages "($LG)" -AppleLocale $LG -MGShot "$1"; }
+            [ $LG = ja ] && { run hero; sleep 90; }
+            i=1
+            for S in hero build cats guest vend shop tree; do
+              D=$(xcrun simctl get_app_container "$UDID" $BID data)/Documents; rm -f "$D/shot.png"
+              run $S; for n in $(seq 1 120); do sleep 2; [ -f "$D/shot.png" ] && break; done
+              if [ ${{ matrix.kind }} = ipad ]; then cp "$D/shot.png" "$O/${LG}_0${i}_$S.png"
+              else xcrun simctl io "$UDID" screenshot /tmp/s.png; sips -r 270 /tmp/s.png --out "$O/${LG}_0${i}_$S.png" >/dev/null; fi
+              i=$((i+1))
+            done
+          done
+          xcrun simctl shutdown "$UDID"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-${{ matrix.kind }}
+          path: store/
+
+  testflight:
+    if: inputs.upload
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install App Store Connect key
+        env:
+          ASC_API_KEY_CONTENT: ${{ secrets.ASC_API_KEY_CONTENT }}
+        run: |
+          test -n "$ASC_API_KEY_CONTENT"
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$ASC_API_KEY_CONTENT" | base64 -D > ~/.appstoreconnect/private_keys/AuthKey_WDXGY9WX55.p8
+
+      - name: Archive
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild archive \
+            -project MujinGoya.xcodeproj \
+            -scheme MujinGoya \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/MujinGoya.xcarchive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGN_IDENTITY="Apple Development" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            DEVELOPMENT_TEAM=83VGKGSQUH \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_WDXGY9WX55.p8 \
+            -authenticationKeyID WDXGY9WX55 \
+            -authenticationKeyIssuerID 2be0734f-943a-4d61-9dc9-5d9045c46fec \
+            > build/archive.log 2>&1 || { grep -E "error:|\*\* " build/archive.log | tail -60; exit 1; }
+          grep -E "ARCHIVE SUCCEEDED" build/archive.log | tail -3
+          test ! -e build/MujinGoya.xcarchive/Products/Applications/MujinGoya.app/Game/shotdriver.js
+          /usr/libexec/PlistBuddy -c "Print" build/MujinGoya.xcarchive/Products/Applications/*.app/Info.plist | grep -E "CFBundle(Version|ShortVersionString|Identifier|DisplayName)"
+
+      - name: Upload archive log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-log
+          path: build/archive.log
+          if-no-files-found: ignore
+
+      - name: Export and upload
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath build/MujinGoya.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist export_options.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_WDXGY9WX55.p8 \
+            -authenticationKeyID WDXGY9WX55 \
+            -authenticationKeyIssuerID 2be0734f-943a-4d61-9dc9-5d9045c46fec

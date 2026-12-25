@@ -1,0 +1,12 @@
+build/
+store/
+.DS_Store
+xcuserdata/
+.omc/
+MujinGoya/Game/shotdriver.js
+__pycache__/
+shots/*.py
+shots/icon_*
+store2/
+shots/ci.sh
+media/

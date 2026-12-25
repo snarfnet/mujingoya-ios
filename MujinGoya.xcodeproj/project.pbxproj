@@ -1,0 +1,44 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		828D338A9B04221C9CBE286F = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "App/main.m"; sourceTree = "<group>"; };
+		0112DAE3F84CB4DF5179BE01 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		41DABAE7B9269B285D97D343 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		A1F13B3BC20A296E08C212BE = {isa = PBXFileReference; lastKnownFileType = folder; path = "Game"; sourceTree = "<group>"; };
+		96ED5C5789B174A01557791C = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		84572EF2253EF81E2D8CD8C6 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		84572EF2253EF81E2D8CD8C7 = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E04B9A7D744B7BDC58942806 = {isa = PBXVariantGroup; children = (84572EF2253EF81E2D8CD8C6, 84572EF2253EF81E2D8CD8C7, ); name = InfoPlist.strings; sourceTree = "<group>"; };
+		B4B5BABF2DDB455E44208CA4 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/UIKit.framework"; sourceTree = SDKROOT; };
+		3EEBCE6EA96F9E6C03E9252A = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/WebKit.framework"; sourceTree = SDKROOT; };
+		FDDE6AFA94415E200D1CC905 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = "System/Library/Frameworks/Foundation.framework"; sourceTree = SDKROOT; };
+		7D1043473D55BFA90E8530D3 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MujinGoya.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D7127F4F5E22F5AFE707B6B3 = {isa = PBXBuildFile; fileRef = 828D338A9B04221C9CBE286F; };
+		C2F3E610EFAAD31893CA9EEA = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (D7127F4F5E22F5AFE707B6B3, ); runOnlyForDeploymentPostprocessing = 0; };
+		CE22DCD730712548B9763FDD = {isa = PBXBuildFile; fileRef = A1F13B3BC20A296E08C212BE; };
+		6CAA1D6C37F748935A74543B = {isa = PBXBuildFile; fileRef = 41DABAE7B9269B285D97D343; };
+		FD114B25B3B2AD7B9DFCDA27 = {isa = PBXBuildFile; fileRef = E04B9A7D744B7BDC58942806; };
+		1ECEA647854BE794015C1169 = {isa = PBXBuildFile; fileRef = 96ED5C5789B174A01557791C; };
+		23ED731BAA70210B0018815C = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (CE22DCD730712548B9763FDD, 6CAA1D6C37F748935A74543B, FD114B25B3B2AD7B9DFCDA27, 1ECEA647854BE794015C1169, ); runOnlyForDeploymentPostprocessing = 0; };
+		5A05F8C5BF1D5144BC731098 = {isa = PBXBuildFile; fileRef = B4B5BABF2DDB455E44208CA4; };
+		68A3577564873BC123B220D8 = {isa = PBXBuildFile; fileRef = 3EEBCE6EA96F9E6C03E9252A; };
+		CD199A7240C91CF0973D4564 = {isa = PBXBuildFile; fileRef = FDDE6AFA94415E200D1CC905; };
+		D0517071AA376E797705058B = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (5A05F8C5BF1D5144BC731098, 68A3577564873BC123B220D8, CD199A7240C91CF0973D4564, ); runOnlyForDeploymentPostprocessing = 0; };
+		B28B7AF69320201D1CF206EB = {isa = PBXGroup; children = (3685E330EC5277A9DD5661C6, F178867DA2879CAE0F60630A, FBDC4F23F93125BBEEAE800C, );  sourceTree = "<group>"; };
+		3685E330EC5277A9DD5661C6 = {isa = PBXGroup; children = (828D338A9B04221C9CBE286F, A1F13B3BC20A296E08C212BE, 41DABAE7B9269B285D97D343, 0112DAE3F84CB4DF5179BE01, E04B9A7D744B7BDC58942806, 96ED5C5789B174A01557791C, ); path = MujinGoya; sourceTree = "<group>"; };
+		F178867DA2879CAE0F60630A = {isa = PBXGroup; children = (B4B5BABF2DDB455E44208CA4, 3EEBCE6EA96F9E6C03E9252A, FDDE6AFA94415E200D1CC905, ); name = Frameworks; sourceTree = "<group>"; };
+		FBDC4F23F93125BBEEAE800C = {isa = PBXGroup; children = (7D1043473D55BFA90E8530D3, ); name = Products; sourceTree = "<group>"; };
+		7082CC0B6FC1282FCEABD07A = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = MujinGoya; PRODUCT_BUNDLE_IDENTIFIER = com.tokyonasu.mujingoya; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = "1,2"; SUPPORTS_MACCATALYST = NO; INFOPLIST_FILE = MujinGoya/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; MARKETING_VERSION = 1.0; DEVELOPMENT_TEAM = 83VGKGSQUH; CURRENT_PROJECT_VERSION = 1; }; name = Debug; };
+		639A7CA24D39909E713B47F7 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_NAME = MujinGoya; PRODUCT_BUNDLE_IDENTIFIER = com.tokyonasu.mujingoya; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = "1,2"; SUPPORTS_MACCATALYST = NO; INFOPLIST_FILE = MujinGoya/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; MARKETING_VERSION = 1.0; DEVELOPMENT_TEAM = 83VGKGSQUH; CURRENT_PROJECT_VERSION = 1; }; name = Release; };
+		C57128001CE614BF8549D6BB = {isa = XCConfigurationList; buildConfigurations = (7082CC0B6FC1282FCEABD07A, 639A7CA24D39909E713B47F7, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		89E1FD6268CC0F221A2BE178 = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_OBJC_ARC = YES; CLANG_ENABLE_MODULES = YES; GCC_C_LANGUAGE_STANDARD = gnu17; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; DEBUG_INFORMATION_FORMAT = dwarf; ONLY_ACTIVE_ARCH = YES; GCC_OPTIMIZATION_LEVEL = 0; ENABLE_STRICT_OBJC_MSGSEND = YES; CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES; CLANG_WARN_UNREACHABLE_CODE = YES; }; name = Debug; };
+		E6DE6C99132752C914FEF632 = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_OBJC_ARC = YES; CLANG_ENABLE_MODULES = YES; GCC_C_LANGUAGE_STANDARD = gnu17; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ONLY_ACTIVE_ARCH = NO; GCC_OPTIMIZATION_LEVEL = s; ENABLE_STRICT_OBJC_MSGSEND = YES; CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES; CLANG_WARN_UNREACHABLE_CODE = YES; }; name = Release; };
+		862894B703A6DEDF96A9DD6C = {isa = XCConfigurationList; buildConfigurations = (89E1FD6268CC0F221A2BE178, E6DE6C99132752C914FEF632, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		0E8A3AD980EC179856012B7E = {isa = PBXNativeTarget; buildConfigurationList = C57128001CE614BF8549D6BB; buildPhases = (C2F3E610EFAAD31893CA9EEA, D0517071AA376E797705058B, 23ED731BAA70210B0018815C, ); buildRules = (); dependencies = (); name = MujinGoya; productName = MujinGoya; productReference = 7D1043473D55BFA90E8530D3; productType = "com.apple.product-type.application"; };
+		98F54143AB4E86B28C3AFEE0 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 1600; TargetAttributes = { 0E8A3AD980EC179856012B7E = { CreatedOnToolsVersion = 16.0; ProvisioningStyle = Automatic; }; }; }; buildConfigurationList = 862894B703A6DEDF96A9DD6C; compatibilityVersion = "Xcode 14.0"; developmentRegion = ja; hasScannedForEncodings = 0; knownRegions = (ja, en, Base, ); mainGroup = B28B7AF69320201D1CF206EB; productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (0E8A3AD980EC179856012B7E, ); };
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}
