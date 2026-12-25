@@ -127,6 +127,7 @@ typedef void (^MGReply)(id, NSString *);
 
 @interface MGController : UIViewController <WKNavigationDelegate, WKUIDelegate>
 @property(nonatomic,strong) WKWebView *web;
+@property(nonatomic) BOOL died;
 @end
 @implementation MGController
 - (BOOL)prefersStatusBarHidden { return YES; }
@@ -166,7 +167,7 @@ typedef void (^MGReply)(id, NSString *);
 }
 static BOOL japanese(void) { return [[NSBundle mainBundle].preferredLocalizations.firstObject hasPrefix:@"ja"]; }
 - (void)boot { [self.web loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:Start]]]; }
-- (void)webViewWebContentProcessDidTerminate:(WKWebView *)view { [self boot]; }
+- (void)webViewWebContentProcessDidTerminate:(WKWebView *)view { self.died = YES; [self boot]; }
 - (void)webView:(WKWebView *)view decidePolicyForNavigationAction:(WKNavigationAction *)act decisionHandler:(void (^)(WKNavigationActionPolicy))complete {
     NSURL *url = act.request.URL;
     if (localURL(url) && [url.path isEqualToString:@"/index.html"]) { complete(WKNavigationActionPolicyAllow); return; }
@@ -181,6 +182,8 @@ static BOOL japanese(void) { return [[NSBundle mainBundle].preferredLocalization
     [self presentViewController:alert animated:YES completion:nil];
 }
 - (void)webView:(WKWebView *)view didFinishNavigation:(WKNavigation *)nav {
+    // iOS stopped the page (usually memory): tell the title screen, which shows a small mark.
+    if (self.died) { self.died = NO; [view evaluateJavaScript:@"(f=>f())(function f(){window.__died?window.__died('W'):setTimeout(f,300)})" completionHandler:nil]; }
     NSString *stage = shotStage();
     NSURL *file = [[NSBundle mainBundle] URLForResource:@"shotdriver" withExtension:@"js" subdirectory:@"Game"];
     NSString *driver = file ? [NSString stringWithContentsOfURL:file encoding:NSUTF8StringEncoding error:NULL] : nil;
